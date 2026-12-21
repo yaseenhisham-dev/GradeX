@@ -9,6 +9,8 @@ a1_score = 0
 a2_score = 0
 a3_score = 0
 a4_score = 0
+q1_score = 0
+q2_score = 0
 
 
 def starting_menu():
@@ -155,3 +157,55 @@ def question(selected_question):
 
 
 
+def quizes_tab():
+        global quizes , q1_score , q2_score
+        while True :
+                print("""welcome to the quizes menu , please choose you quiz
+                1.Quiz 1
+                2.Quiz 2
+                3.Return to main menu""")
+                try :
+                        quizes_entry1 = int(input("please choose a number from 1 to 3"))
+                        if quizes_entry1 == 1:
+                                print("Have you finished you first revision class? (class3)  (Y/N)")
+                                quizes_entry2 = input("Choose Y oor N")
+                                if quizes_entry2 == "Y":
+                                        print("Quiz 1 starts in 5 seconds")
+                                        time.sleep(5)
+                                        quizes_system()
+                                        quizes
+
+                                elif quizes_entry2 == "N":
+                                        print("Cant join Quiz 1 until you finish the first revison class")
+                                continue
+                        elif quizes_entry1== 2:
+                                print
+                        elif quizes_entry1 == 3:
+                                print("Returining back to main menu in five seconds")
+                                time.sleep(5)
+                                return
+                        else :
+                                print("Please enter a number between 1 and 3")
+                except ValueError :
+                        print("Please enter a number between 1 and 3")
+
+
+
+
+def quizes_system(selected_quiz , selected_quiz_score , selected_q1 , selected_q2 , slected_q3 , selected_q4 , slected_q5 ,
+                  selected_q6 , selected_q7 , slected_q8 , selected_q9 , slected_q10):
+        global quizes , q1_score , q2_score
+        while True :
+                selected_quiz_score = selected_quiz_score + question("")
+                selected_quiz_score = selected_quiz_score + question("")
+                selected_quiz_score = selected_quiz_score + question("")
+                selected_quiz_score = selected_quiz_score + question("")
+                selected_quiz_score = selected_quiz_score + question("")
+                selected_quiz_score = selected_quiz_score + question("")
+                selected_quiz_score = selected_quiz_score + question("")
+                selected_quiz_score = selected_quiz_score + question("")
+                selected_quiz_score = selected_quiz_score + question("")
+                selected_quiz_score = selected_quiz_score + question("")
+                print(f"Final {selected_quiz} is {selected_quiz_score} / 10")
+                time.sleep(5)
+                return
