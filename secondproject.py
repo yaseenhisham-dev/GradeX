@@ -1,11 +1,10 @@
 import time
-
+import random
 
 #Main variables
 assignements = 0
 quizes = 0
 midterm_exams = 0
-final_exam=0 
 a1_score = 0
 a2_score = 0
 a3_score = 0
@@ -14,10 +13,13 @@ q1_score = 0
 q2_score = 0
 m1_score = 0
 m2_score = 0
-
+final_exam_score = 0
+total = 0
+total = (0.2*(assignements)+0.1*(quizes)+0.3*(midterm_exams)+0.4*(final_exam_score))
 
 def starting_menu():
-    print("""hi student , How the school year work :
+    while True :
+        print("""hi student , How the school year work :
     this app is responisble for the assignements and the queizes and exams
     not responsible for the classes or attendance 
     after your fist class at college : you take Assingement 1
@@ -30,8 +32,8 @@ def starting_menu():
     then second midterm exam 
     then final revison class
     then final exam """)
-    time.sleep(5)
-    print("""Please choose you destination
+        time.sleep(5)
+        print("""Please choose you destination
     1. Assignements
     2. Quizes
     3. Midterm exams
@@ -39,34 +41,50 @@ def starting_menu():
     5. Guide to how grade is calculated
     6. My stats
     """)
-    try :
-         menu_input =int(input("enter a number between 1-6"))
-         if menu_input == 1 :
-                             assignments_tab
-         elif menu_input == 2:
-                             quizes_tab
-         elif menu_input == 3:
-                             print
-         elif menu_input == 4:
-                print
-         elif menu_input == 5:
-                 print
-         elif menu_input == 6:
-                 print
-         else :
-                 print("PLease enter a number between 1 and 6")
-    except ValueError :
-            print("Please enter a number between 1 and 6")
+        try :
+                menu_input =int(input("enter a number between 1-6"))
+                if menu_input == 1 :
+                             assignments_tab()
+                elif menu_input == 2:
+                             quizes_tab()
+                elif menu_input == 3:
+                             midterm_tab()
+                elif menu_input == 4:
+                        if final_exam_score >=10 :
+                                print("Final exam already taken")
+                                continue
+                        elif assignements >= 5 and quizes >= 10 and midterm_tab >= 15 :
+                                final_exam_tab()
+                        else :
+                                print("Not ready yet , must get atleast 50%% score in each of Assignements , Quizes , Midterm exams")
+                                continue
+                
+                elif menu_input == 5:
+                        grade_calculation_system()
+                elif menu_input == 6:
+                        print
+                else :
+                        print("PLease enter a number between 1 and 6")
+        except ValueError :
+                print("Please enter a number between 1 and 6")
 
 #Grade Calculation system
 def grade_calculation_system():
     global assignements , quizes , midterm_exam , final_exam
-    print('''Students guide : How total grade is calculated : 
+    while True :
+        print('''Students guide : How total grade is calculated : 
     Assignements : 20%
     Quizes : 10%
     midterm_exam : 30%
     final_exam = 40%''')
-    total = 0.2(assignements)+0.1(quizes)+0.3(midterm_exam)+0.4(final_exam)
+        
+        guide_entry = input("Return to main menu? (Y/N):  ")
+        if guide_entry == "Y":
+                return
+        elif guide_entry == "N":
+                continue
+        else :
+                print("Please choose Y or N")
 
 def assignments_tab():
     global a1_score , a2_score , a3_score , a4_score , assignements
@@ -290,3 +308,140 @@ def midterm_system(selected_midterm , selected_midterm_score , selected_q1 , sel
                         print(f"Final score of {selected_midterm} is {selected_midterm_score} / 15")
                         time.sleep(5)
                         return
+
+
+def final_exam_tab():
+        while True :
+                print('Welcome to final exam , Ready? Y or return to main menu? N')
+                final_entry = input("Y/N")
+                if final_entry == "Y" :
+                        print
+                elif final_entry == "N" :
+                        print("returning to main menu in 5 seconds")
+                        time.sleep()
+                        return
+                else :
+                        print("Please choose Y or N")
+
+
+def final_exam_system():
+        global final_exam_score
+        print('the system chooses randomly a model from 1 , 2 or 3')
+        print("Please wait for the system to choose...")
+        time.sleep(5)
+        model = random.randint(1, 3)
+        print(f"Model {model} chosen")
+        time.sleep(5)
+        print("Launching...")
+        time.sleep(5)
+        if model == 1 :
+           final_exam_score = final_exam_score +  question("","")
+           final_exam_score = final_exam_score +  question("","")
+           final_exam_score = final_exam_score +  question("","")
+           final_exam_score = final_exam_score +  question("","")
+           final_exam_score = final_exam_score +  question("","")
+           final_exam_score = final_exam_score +  question("","")
+           final_exam_score = final_exam_score +  question("","")
+           final_exam_score = final_exam_score +  question("","")
+           final_exam_score = final_exam_score +  question("","")
+           final_exam_score = final_exam_score +  question("","")
+           final_exam_score = final_exam_score +  question("","")
+           final_exam_score = final_exam_score +  question("","")
+           final_exam_score = final_exam_score +  question("","")
+           final_exam_score = final_exam_score +  question("","")
+           final_exam_score = final_exam_score +  question("","")
+           final_exam_score = final_exam_score +  question("","")
+           final_exam_score = final_exam_score +  question("","")
+           final_exam_score = final_exam_score +  question("","")
+           final_exam_score = final_exam_score +  question("","")
+           time.sleep(5)
+           print("Calculating your final Grade...")
+           time.sleep(7)
+           if final_exam_score <10 :
+                   print("You Failed")
+                   time.sleep(5)
+                   print("Returning to Exam tab , Please study harder and retake the exam soon")
+           elif final_exam_score >= 10 :
+                   print('Passed')
+                   time.sleep(5)
+                   print(f"your final exam score is {final_exam_score} / 20")
+                   print("Check you final score at stats (in the main menu)")
+                   time.sleep(5)
+        elif model ==2 :
+           final_exam_score = final_exam_score +  question("","")
+           final_exam_score = final_exam_score +  question("","")
+           final_exam_score = final_exam_score +  question("","")
+           final_exam_score = final_exam_score +  question("","")
+           final_exam_score = final_exam_score +  question("","")
+           final_exam_score = final_exam_score +  question("","")
+           final_exam_score = final_exam_score +  question("","")
+           final_exam_score = final_exam_score +  question("","")
+           final_exam_score = final_exam_score +  question("","")
+           final_exam_score = final_exam_score +  question("","")
+           final_exam_score = final_exam_score +  question("","")
+           final_exam_score = final_exam_score +  question("","")
+           final_exam_score = final_exam_score +  question("","")
+           final_exam_score = final_exam_score +  question("","")
+           final_exam_score = final_exam_score +  question("","")
+           final_exam_score = final_exam_score +  question("","")
+           final_exam_score = final_exam_score +  question("","")
+           final_exam_score = final_exam_score +  question("","")
+           final_exam_score = final_exam_score +  question("","")
+           time.sleep(5)
+           print("Calculating your final Grade...")
+           time.sleep(7)
+           if final_exam_score <10 :
+                   print("You Failed")
+                   time.sleep(5)
+                   print("Returning to Exam tab , Please study harder and retake the exam soon")
+           elif final_exam_score >= 10 :
+                   print('Passed')
+                   time.sleep(5)
+                   print(f"your final exam score is {final_exam_score} / 20")
+                   print("Check you final score at stats (in the main menu)")
+                   time.sleep(5)
+        else :
+           final_exam_score = final_exam_score +  question("","")
+           final_exam_score = final_exam_score +  question("","")
+           final_exam_score = final_exam_score +  question("","")
+           final_exam_score = final_exam_score +  question("","")
+           final_exam_score = final_exam_score +  question("","")
+           final_exam_score = final_exam_score +  question("","")
+           final_exam_score = final_exam_score +  question("","")
+           final_exam_score = final_exam_score +  question("","")
+           final_exam_score = final_exam_score +  question("","")
+           final_exam_score = final_exam_score +  question("","")
+           final_exam_score = final_exam_score +  question("","")
+           final_exam_score = final_exam_score +  question("","")
+           final_exam_score = final_exam_score +  question("","")
+           final_exam_score = final_exam_score +  question("","")
+           final_exam_score = final_exam_score +  question("","")
+           final_exam_score = final_exam_score +  question("","")
+           final_exam_score = final_exam_score +  question("","")
+           final_exam_score = final_exam_score +  question("","")
+           final_exam_score = final_exam_score +  question("","")
+           time.sleep(5)
+           print("Calculating your final Grade...")
+           time.sleep(7)
+           if final_exam_score <10 :
+                   print("You Failed")
+                   time.sleep(5)
+                   print("Returning to Exam tab , Please study harder and retake the exam soon")
+           elif final_exam_score >= 10 :
+                   print('Passed')
+                   time.sleep(5)
+                   print(f"your final exam score is {final_exam_score} / 20")
+                   print("Check you final score at stats (in the main menu)")
+                   time.sleep(5)
+
+
+
+
+def stats_tab():
+        print("""Choose what stats you want to see
+        1.Assignements
+        2.Quizes
+        3.Midterm
+        4.Final exam score
+        5.Your final total grade
+        6.Return to main menu""")
