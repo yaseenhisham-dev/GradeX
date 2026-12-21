@@ -1,7 +1,7 @@
 import time
 import random
 
-#Main variables
+#Main variables of the GradeX
 assignements = 0
 quizes = 0
 midterm_exams = 0
@@ -16,7 +16,11 @@ m2_score = 0
 final_exam_score = 0
 totalgrade = 0
 
-def starting_menu():
+
+#Main functions of GradeX
+
+def starting_menu(): #Starting Menu (The main function)
+    
     while True :
         print("""hi student , How the school year work :
     this app is responisble for the assignements and the queizes and exams
@@ -31,7 +35,9 @@ def starting_menu():
     then second midterm exam 
     then final revison class
     then final exam """)
+        
         time.sleep(5)
+
         print("""Please choose you destination
     1. Assignements
     2. Quizes
@@ -40,37 +46,56 @@ def starting_menu():
     5. Guide to how grade is calculated
     6. My stats
     """)
+        
         try :
                 menu_input =int(input("enter a number between 1-6"))
+
+
                 if menu_input == 1 :
                              assignments_tab()
+
                 elif menu_input == 2:
                              quizes_tab()
+
                 elif menu_input == 3:
                              midterm_tab()
+
+
                 elif menu_input == 4:
                         if final_exam_score >=10 :
                                 print("Final exam already taken")
                                 continue
+
                         elif assignements >= 10 and quizes >= 5 and midterm_exams >= 15 :
                                 final_exam_tab()
+
                         else :
                                 print("Not ready yet , must get atleast 50%% score in each of Assignements , Quizes , Midterm exams")
                                 continue
+
                 
                 elif menu_input == 5:
                         grade_calculation_system()
+
                 elif menu_input == 6:
                         stats_tab()
+
                 else :
                         print("PLease enter a number between 1 and 6")
+
+
         except ValueError :
                 print("Please enter a number between 1 and 6")
 
+
+
 #Grade Calculation system
 def grade_calculation_system():
+    
     global assignements , quizes , midterm_exams , final_exam_score
+
     while True :
+
         print('''Students guide : How total grade is calculated : 
     Assignements : 20%
     Quizes : 10%
@@ -78,33 +103,46 @@ def grade_calculation_system():
     final_exam = 40%''')
         
         guide_entry = input("Return to main menu? (Y/N):  ")
+
         if guide_entry == "Y":
                 return
+        
         elif guide_entry == "N":
                 continue
+
         else :
                 print("Please choose Y or N")
 
+#The assignment tab ( The main assignement function)
 def assignments_tab():
+    
     global a1_score , a2_score , a3_score , a4_score , assignements
+
     while True : 
             
         print("Welcome to assignements tab , #note : an assignement cant be retaken unless score = zero")
+
         time.sleep(3)
+
         print("""Choose yor assignement
         1.A1
         2.A2
         3.A3
         4.A4
         5.Return to main menu""")
+
         try :
+            
             assignement_input = int(input("Choose a nu,ber from 1-5"))
+
             if assignement_input == 1 :
                     a1_entry = input("Have yo finished class 1? (Y/N)")
+
                     if a1_entry == "Y" :
                             if a1_score > 0 :
                                     print("Already taken")
                                     continue
+                            
                             elif a1_score == 0 :
                                       print("Assinment 1 Starts in 5 seconds")
                                       time.sleep(5)
@@ -114,6 +152,7 @@ def assignments_tab():
                     elif a1_entry == "N":
                             print("Cant join Assignement 1 unless you finish class 1")
                             continue
+                    
             elif assignement_input == 2:
                         a2_entry = input("Have yo finished class 2? (Y/N)")
                         if a2_entry == "Y" :
@@ -121,6 +160,7 @@ def assignments_tab():
                                 if a2_score > 0 :
                                     print("Already taken")
                                     continue
+
                                 elif a2_score == 0 :
                                       print("Assinment 2 Starts in 5 seconds")
                                       time.sleep(5)
@@ -137,48 +177,65 @@ def assignments_tab():
                             if a3_score > 0 :
                                     print("Already taken")
                                     continue
+                            
                             elif a3_score == 0 :
                                       print("Assinment 3 Starts in 5 seconds")
                                       time.sleep(5)
                                       a3_score = assignemet_system("Assignment 3" ,a3_score , "" , "" , "", "" , "")
                                       assignements = assignements + a3_score
+
                   elif a3_entry == "N":
                             print("Cant join Assignement 3 unless you finish class 4")
                             continue
+                  
             elif assignement_input == 4:
                     a4_entry = input("Have yo finished class 4? (Y/N)")
                     if a4_entry == "Y" :
                             if a4_score > 0 :
                                     print("Already taken")
                                     continue
+                            
                             elif a4_score == 0 :
                                       print("Assinment 4 Starts in 5 seconds")
                                       time.sleep(5)
                                       a4_score = assignemet_system("Assignment 4" ,a4_score , "" , "" , "", "" , "")
                                       assignements = assignements + a4_score
+
                     elif a4_entry == "N":
                             print("Cant join Assignement 4 unless you finish class 5")
                             continue    
+                    
             elif assignement_input == 5:
                     break
+            
             else:
                     print("Please enter a number between 1-5")
+
+
         except ValueError :
             print("Please enter a number between 1-5")
 
 
+#Assignment systems (system that runs Assignments Tab)
 def assignemet_system(selected_assigneent ,selected_score , selected_q1 , selected_q2 , slected_q3 , selected_q4 , slected_q5):
+       
        while True :
         selected_score = selected_score + question(selected_q1)
         selected_score = selected_score + question(selected_q2)
         selected_score = selected_score + question(slected_q3)
         selected_score = selected_score + question(selected_q4)
         selected_score = selected_score + question(slected_q5)
+
         print(f"Final {selected_assigneent} score is : {selected_score} / 5")
+
         time.sleep(5)
+
         return selected_score
 
+
+#Question function (The question system that the whole GradeX depends on)
 def question(text_question , correct_answer):
+
         while True :
                  print(f'{text_question} choose answer (a/b/c)  : ')
                  student_answer = input("Q1 : (a/b/c)")
@@ -186,38 +243,50 @@ def question(text_question , correct_answer):
                  if student_answer == correct_answer :
                         print("Correct Answer")
                         return 1
+                 
                  elif student_answer== "a" or student_answer == "b" or student_answer == "c" :
                         print("Wrong answer")
                         return 0 
+                 
                  else:
                     print("Please choose between (a,b,c)")
 
 
 
+
+#Quizes  Tab (The main quizes function)
 def quizes_tab():
+
         global quizes , q1_score , q2_score
+
         while True :
                 print("""welcome to the quizes menu , please choose you quiz
                 1.Quiz 1
                 2.Quiz 2
                 3.Return to main menu""")
+
                 try :
                         quizes_entry1 = int(input("please choose a number from 1 to 3"))
+
                         if quizes_entry1 == 1:
                                 print("Have you finished you first revision class? (class3)  (Y/N)")
                                 quizes_entry2 = input("Choose Y or N")
+
                                 if quizes_entry2 == "Y":
                                         if q1_score > 0 :
                                           print("Already taken")
                                           continue
+
                                         elif q1_score == 0 :
                                                  print("Quiz 1 Starts in 5 seconds")
                                                  time.sleep(5)
                                                  q1_score = quizes_system("Quiz 1" ,q1_score , "" , "" , "", "" , "")
                                                  quizes = quizes + q1_score
+
                                 elif quizes_entry2 == "N":
                                         print("Cant join Quiz 1 until you finish the first revison class")
                                         continue
+
                                 else :
                                        print("Please choose Y or N")
                          
@@ -228,20 +297,25 @@ def quizes_tab():
                                         if q2_score > 0 :
                                           print("Already taken")
                                           continue
+
                                         elif q2_score == 0 :
                                                  print("Quiz 2 Starts in 5 seconds")
                                                  time.sleep(5)
                                                  q2_score = quizes_system("Quiz 2" ,q2_score , "" , "" , "", "" , "")
                                                  quizes = quizes + q2_score
+
                                 elif quizes_entry2 == "N":
                                         print("Cant join Quiz 2 until you finish the second revison class")
                                         continue
+
                                 else :
                                        print("Please choose Y or N")
+
                         elif quizes_entry1 == 3:
                                 print("Returining back to main menu in five seconds")
                                 time.sleep(5)
                                 return
+                        
                         else :
                                 print("Please enter a number between 1 and 3")
                 except ValueError :
@@ -249,10 +323,12 @@ def quizes_tab():
 
 
 
-
+#Quizes system ( the system that runs within quizes tab )
 def quizes_system(selected_quiz , selected_quiz_score , selected_q1 , selected_q2 , selected_q3 , selected_q4 , selected_q5 ,
                   selected_q6 , selected_q7 , selected_q8 , selected_q9 , selected_q10):
+        
         global quizes , q1_score , q2_score
+
         while True :
            selected_quiz_score = selected_quiz_score +  (question("","")*0.5)
            selected_quiz_score = selected_quiz_score +  (question("","")*0.5)
@@ -264,19 +340,25 @@ def quizes_system(selected_quiz , selected_quiz_score , selected_q1 , selected_q
            selected_quiz_score = selected_quiz_score +  (question("","")*0.5)
            selected_quiz_score = selected_quiz_score +  (question("","")*0.5)
            selected_quiz_score = selected_quiz_score +  (question("","")*0.5)
+
            print(f"Final score of {selected_quiz} is {selected_quiz_score} / 5")
+
            time.sleep(5)
+
            return selected_quiz_score
 
 
 
-
+#Main midterm function
 def midterm_tab():
+
         global midterm_exams , m1_score , m2_score
+        
         print("""Welcome to the midterm exams : 
         1.1st Midterm 
         2.2nd Midterm 
         3.Return to main menu""")
+
         while True :
                         try :
                                 midterm_entry = int(input("Choose 1 or 2 or 3"))
@@ -332,6 +414,7 @@ def midterm_tab():
 
 
 
+#Midterm system that runs midterm tab function
 def midterm_system(selected_midterm , selected_midterm_score , selected_q1 , selected_q2 , selected_q3 , selected_q4 , selected_q5 ,
                   selected_q6 , selected_q7 , selected_q8 , selected_q9 , selected_q10 ,
                   selected_q11 , selected_q12 , selected_q13 , selected_q14 , selected_q15):
@@ -357,12 +440,15 @@ def midterm_system(selected_midterm , selected_midterm_score , selected_q1 , sel
                         return selected_midterm_score
 
 
+#Final exam main function (tab)
 def final_exam_tab():
         while True :
                 print('Welcome to final exam , Ready? Y or return to main menu? N')
                 final_entry = input("Y/N")
                 if final_entry == "Y" :
                         final_exam_system()
+                        if final_exam_score >= 20:
+                                         return
                 elif final_entry == "N" :
                         print("returning to main menu in 5 seconds")
                         time.sleep(5)
@@ -371,10 +457,14 @@ def final_exam_tab():
                         print("Please choose Y or N")
 
 
+#Final examsystem that runs the final exam tab function
 def final_exam_system():
+
         global final_exam_score
+
         print('the system chooses randomly a model from 1 , 2 or 3')
         print("Please wait for the system to choose...")
+
         time.sleep(5)
         model = random.randint(1, 3)
         print(f"Model {model} chosen")
@@ -410,12 +500,15 @@ def final_exam_system():
                    final_exam_score = 0
                    time.sleep(5)
                    print("Returning to Exam tab , Please study harder and retake the exam soon")
-           elif final_exam_score >= 10 :
+                   return
+           elif final_exam_score >= 20 :
                    print('Passed')
                    time.sleep(5)
                    print(f"your final exam score is {final_exam_score} / 40")
                    print("Check you final score at stats (in the main menu)")
                    time.sleep(5)
+                   return
+           
         elif model ==2 :
            final_exam_score = final_exam_score +  (question("","")*2)
            final_exam_score = final_exam_score +  (question("","")*2)
@@ -445,12 +538,15 @@ def final_exam_system():
                    final_exam_score = 0
                    time.sleep(5)
                    print("Returning to Exam tab , Please study harder and retake the exam soon")
-           elif final_exam_score >= 10 :
+                   return
+           elif final_exam_score >= 20 :
                    print('Passed')
                    time.sleep(5)
                    print(f"your final exam score is {final_exam_score} / 40")
                    print("Check you final score at stats (in the main menu)")
                    time.sleep(5)
+                   return
+
         else :
            final_exam_score = final_exam_score +  (question("","")*2)
            final_exam_score = final_exam_score +  (question("","")*2)
@@ -480,16 +576,18 @@ def final_exam_system():
                    final_exam_score = 0 
                    time.sleep(5)
                    print("Returning to Exam tab , Please study harder and retake the exam soon")
-           elif final_exam_score >= 10 :
+                   return
+           elif final_exam_score >= 20 :
                    print('Passed')
                    time.sleep(5)
                    print(f"your final exam score is {final_exam_score} / 40")
                    print("Check you final score at stats (in the main menu)")
                    time.sleep(5)
+                   return
 
 
 
-
+#The stats tab
 def stats_tab():
         global a1_score , a2_score , a3_score , a4_score , q1_score , q2_score , m1_score , m2_score , final_exam_score
         while True :
@@ -564,6 +662,7 @@ def stats_tab():
 
 
 
+#Independent total grade calculation function
 def total_grade_calculation():
         global assignements , quizes , midterm_exams , final_exam_score , totalgrade
 
@@ -578,3 +677,6 @@ def total_grade_calculation():
                 print("You havent taken the final exam yet (or failed) , pass it to calculate total grade")
                 time.sleep(10)
                 return
+
+
+starting_menu()
