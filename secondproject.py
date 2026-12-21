@@ -14,8 +14,7 @@ q2_score = 0
 m1_score = 0
 m2_score = 0
 final_exam_score = 0
-total = 0
-total = (0.2*(assignements)+0.1*(quizes)+0.3*(midterm_exams)+0.4*(final_exam_score))
+totalgrade = 0
 
 def starting_menu():
     while True :
@@ -53,7 +52,7 @@ def starting_menu():
                         if final_exam_score >=10 :
                                 print("Final exam already taken")
                                 continue
-                        elif assignements >= 5 and quizes >= 10 and midterm_tab >= 15 :
+                        elif assignements >= 5 and quizes >= 10 and midterm_exams >= 15 :
                                 final_exam_tab()
                         else :
                                 print("Not ready yet , must get atleast 50%% score in each of Assignements , Quizes , Midterm exams")
@@ -62,7 +61,7 @@ def starting_menu():
                 elif menu_input == 5:
                         grade_calculation_system()
                 elif menu_input == 6:
-                        print
+                        stats_tab()
                 else :
                         print("PLease enter a number between 1 and 6")
         except ValueError :
@@ -108,7 +107,7 @@ def assignments_tab():
                             assignemet_system("Assignment 1" ,a1_score , "" , "" , "", "" , "")
                             assignements = assignements +a1_score
                             
-                    elif assignement_input == "N":
+                    elif a1_entry == "N":
                             print("Cant join Assignement 1 unless you finish class 1")
                             continue
             elif assignement_input == 2:
@@ -318,7 +317,7 @@ def final_exam_tab():
                         print
                 elif final_entry == "N" :
                         print("returning to main menu in 5 seconds")
-                        time.sleep()
+                        time.sleep(5)
                         return
                 else :
                         print("Please choose Y or N")
@@ -359,6 +358,7 @@ def final_exam_system():
            time.sleep(7)
            if final_exam_score <10 :
                    print("You Failed")
+                   final_exam_score = 0
                    time.sleep(5)
                    print("Returning to Exam tab , Please study harder and retake the exam soon")
            elif final_exam_score >= 10 :
@@ -392,6 +392,7 @@ def final_exam_system():
            time.sleep(7)
            if final_exam_score <10 :
                    print("You Failed")
+                   final_exam_score = 0
                    time.sleep(5)
                    print("Returning to Exam tab , Please study harder and retake the exam soon")
            elif final_exam_score >= 10 :
@@ -425,6 +426,7 @@ def final_exam_system():
            time.sleep(7)
            if final_exam_score <10 :
                    print("You Failed")
+                   final_exam_score = 0 
                    time.sleep(5)
                    print("Returning to Exam tab , Please study harder and retake the exam soon")
            elif final_exam_score >= 10 :
@@ -438,10 +440,90 @@ def final_exam_system():
 
 
 def stats_tab():
-        print("""Choose what stats you want to see
+        global a1_score , a2_score , a3_score , a4_score , q1_score , q2_score , m1_score , m2_score , final_exam_score
+        while True :
+
+                print("""Choose what stats you want to see
         1.Assignements
         2.Quizes
         3.Midterm
         4.Final exam score
         5.Your final total grade
         6.Return to main menu""")
+                try:
+
+                        stats_entry = int(input("Choose a number between 1 and 6"))
+                        if stats_entry == 1:
+                                if a1_score == 0 :
+                                        print(f"Assignment 1 not taken yet")
+                                elif a1_score > 0 :
+                                        print(f"Assignement 1 score : {a1_score}")
+                                if a2_score == 0 :
+                                         print("Asignement 2 not taken yet")
+                                elif a2_score > 0:
+                                        print(f"Assignment 2 score : {a2_score}")
+                                if a3_score == 0 :
+                                        print(f"Assignment 3 not taken yet")
+                                elif a3_score > 0 :
+                                        print(f"Assignement 3 score : {a3_score}")
+                                if a4_score == 0 :
+                                         print("Asignement 4 not taken yet")
+                                elif a4_score > 0:
+                                        print(f"Assignment 4 score : {a4_score}")
+
+
+                                
+                        elif stats_entry == 2 :
+                                if q1_score == 0 :
+                                        print(f"Quiz 1 not taken yet")
+                                elif q1_score > 0 :
+                                        print(f"Quiz 1 score : {q1_score}")
+                                if q2_score == 0 :
+                                        print("Quiz 2 not taken yet")
+                                elif q2_score > 0:
+                                        print(f"Quiz 2 score : {q2_score}")
+
+                                        
+                        elif stats_entry == 3:
+                                if m1_score == 0 :
+                                        print(f"Midterm 1 not taken yet")
+                                elif m1_score > 0 :
+                                        print(f"Midterm 1 score : {m1_score}")
+                                if m2_score == 0 :
+                                        print("Midterm 2 not taken yet")
+                                elif m2_score > 0:
+                                        print(f"Midterm 2 score : {m2_score}")
+                        elif stats_entry == 4:
+                                if final_exam_score == 0 :
+                                        print(f"Final exam not taken yet")
+                                elif final_exam_score > 0 :
+                                        print(f"Final exam score : {m1_score}")
+
+        
+                        elif stats_entry == 5:
+                                total_grade_calculation()
+
+                        elif stats_entry == 6:
+                                return
+                        else :
+                                print("Please enter a number between 1 and 6")
+
+                except ValueError :
+                        print("Please enter a number from 1 - 6")
+
+
+
+def total_grade_calculation():
+        global assignements , quizes , midterm_exams , final_exam_score , totalgrade
+
+        totalgrade = 0.2*(assignements)+0.1*(quizes)+0.3*(midterm_exams)+0.4*(final_exam_score)
+
+        if final_exam_score >= 10 :
+                print(f"Your total grade is : {totalgrade}")
+                time.sleep(10)
+                return
+
+        elif final_exam_score == 0 :
+                print("You havent taken the final exam yet (or failed) , pass it to calculate total grade")
+                time.sleep(10)
+                return
