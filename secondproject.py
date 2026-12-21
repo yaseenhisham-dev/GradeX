@@ -1,9 +1,10 @@
 import time
 
+
 #Main variables
 assignements = 0
 quizes = 0
-midterm_exam = 0
+midterm_exams = 0
 final_exam=0 
 a1_score = 0
 a2_score = 0
@@ -11,6 +12,8 @@ a3_score = 0
 a4_score = 0
 q1_score = 0
 q2_score = 0
+m1_score = 0
+m2_score = 0
 
 
 def starting_menu():
@@ -39,9 +42,9 @@ def starting_menu():
     try :
          menu_input =int(input("enter a number between 1-6"))
          if menu_input == 1 :
-                             print
+                             assignments_tab
          elif menu_input == 2:
-                             print
+                             quizes_tab
          elif menu_input == 3:
                              print
          elif menu_input == 4:
@@ -143,13 +146,15 @@ def assignemet_system(selected_assigneent ,selected_score , selected_q1 , select
         time.sleep(5)
         return
 
-def question(selected_question):
+def question(text_question , correct_answer):
         while True :
-                 selected_question = input("Q1 : (a/b/c)")
-                 if selected_question == "a" :
+                 print(f'{text_question} choose answer (a/b/c)  : ')
+                 student_answer = input("Q1 : (a/b/c)")
+
+                 if student_answer == correct_answer :
                         print("Correct Answer")
                         return 1
-                 elif selected_question == "b" or selected_question == "c" :
+                 elif student_answer== "a" or student_answer == "b" or student_answer == "c" :
                         print("Wrong answer")
                         return 0 
                  else:
@@ -192,20 +197,96 @@ def quizes_tab():
 
 
 
-def quizes_system(selected_quiz , selected_quiz_score , selected_q1 , selected_q2 , slected_q3 , selected_q4 , slected_q5 ,
-                  selected_q6 , selected_q7 , slected_q8 , selected_q9 , slected_q10):
+def quizes_system(selected_quiz , selected_quiz_score , selected_q1 , selected_q2 , selected_q3 , selected_q4 , selected_q5 ,
+                  selected_q6 , selected_q7 , selected_q8 , selected_q9 , selected_q10):
         global quizes , q1_score , q2_score
         while True :
-                selected_quiz_score = selected_quiz_score + question("")
-                selected_quiz_score = selected_quiz_score + question("")
-                selected_quiz_score = selected_quiz_score + question("")
-                selected_quiz_score = selected_quiz_score + question("")
-                selected_quiz_score = selected_quiz_score + question("")
-                selected_quiz_score = selected_quiz_score + question("")
-                selected_quiz_score = selected_quiz_score + question("")
-                selected_quiz_score = selected_quiz_score + question("")
-                selected_quiz_score = selected_quiz_score + question("")
-                selected_quiz_score = selected_quiz_score + question("")
-                print(f"Final {selected_quiz} is {selected_quiz_score} / 10")
+                selected_quiz_score = selected_quiz_score + question(selected_q1 , "")
+                selected_quiz_score = selected_quiz_score + question(selected_q2 , "")
+                selected_quiz_score = selected_quiz_score + question(selected_q3 , "")
+                selected_quiz_score = selected_quiz_score + question(selected_q4 , "")
+                selected_quiz_score = selected_quiz_score + question(selected_q5, "")
+                selected_quiz_score = selected_quiz_score + question(selected_q6 , "")
+                selected_quiz_score = selected_quiz_score + question(selected_q7 , "")
+                selected_quiz_score = selected_quiz_score + question(selected_q8 , "")
+                selected_quiz_score = selected_quiz_score + question(selected_q9, "")
+                selected_quiz_score = selected_quiz_score + question(selected_q10 , "")
+                print(f"Final score of {selected_quiz} is {selected_quiz_score} / 10")
                 time.sleep(5)
                 return
+
+
+
+
+def midterm_tab():
+        print("""Welcome to the midterm exams : 
+        1.1st Midterm 
+        2.2nd Midterm 
+        3.Return to main menu""")
+        try :
+                while True :
+                        midterm_entry = int(input("Choose 1 or 2"))
+                        if midterm_entry == 1:
+                                print("Have you finished the first 3 classes ? (Y/N)")
+                                midterm_entry2 = input("Y or N")
+                                if midterm_entry2 == "Y":
+                                        print("Midterm 1 opens in 5 seconds")
+                                        time.sleep(5)
+                                        midterm_system("1st Midterm", m1_score , "", " ")
+                                        midterm_exams = midterm_exams + m1_score
+
+                                elif midterm_entry2 == "N" :
+                                        print("Must finish first 3 classes to enter 1st Midterm exam")
+                                        break
+                                else :
+                                        print("Please enter Y or N")
+
+
+                        elif midterm_entry == 2:
+                                 print("Have you classes(4,5,6) ? (Y/N)")
+                                 midterm_entry2 = input("Y or N")
+                                 if midterm_entry2 == "Y":
+                                        print("Midterm 2 opens in 5 seconds")
+                                        time.sleep(5)
+                                        midterm_system("2nd Midterm", m2_score , "", " ")
+                                        midterm_exams = midterm_exams + m2_score
+                                
+                                 elif midterm_entry2 == "N" :
+                                                                        print("Must finish classes (4,5,6) to enter 2nd Midterm exam")
+                                                                        break
+                                 else :
+                                                                        print("Please enter Y or N")
+                                
+                               
+                        elif midterm_entry == 3:
+                                return
+                        else :
+                                print("please choose a number between 1-3")
+        except ValueError :
+                print("please choose a number between 1-3")
+
+
+
+def midterm_system(selected_midterm , selected_midterm_score , selected_q1 , selected_q2 , selected_q3 , selected_q4 , selected_q5 ,
+                  selected_q6 , selected_q7 , selected_q8 , selected_q9 , selected_q10 ,
+                  selected_q11 , selected_q12 , selected_q13 , selected_q14 , selected_q15):
+        global m1_score , m2_score
+        while True :
+                        selected_midterm = selected_midterm + question(selected_q1 , "")
+                        selected_midterm = selected_midterm + question(selected_q2 , "")
+                        selected_midterm = selected_midterm + question(selected_q3 , "")
+                        selected_midterm = selected_midterm + question(selected_q4 , "")
+                        selected_midterm = selected_midterm + question(selected_q5, "")
+                        selected_midterm = selected_midterm + question(selected_q6 , "")
+                        selected_midterm = selected_midterm + question(selected_q7 , "")
+                        selected_midterm = selected_midterm + question(selected_q8 , "")
+                        selected_midterm = selected_midterm + question(selected_q9, "")
+                        selected_midterm = selected_midterm + question(selected_q10 , "")
+                        selected_midterm = selected_midterm + question(selected_q11 , "")
+                        selected_midterm = selected_midterm + question(selected_q12 , "")
+                        selected_midterm = selected_midterm + question(selected_q13 , "")
+                        selected_midterm = selected_midterm + question(selected_q14, "")
+                        selected_midterm = selected_midterm + question(selected_q15 , "")
+                        print(f"Final score of {selected_midterm} is {selected_midterm_score} / 15")
+                        time.sleep(5)
+                        return
